@@ -16,6 +16,13 @@
   // ============================================================
   // إعدادات Supabase
   // ============================================================
+  // مسار أساسي متوافق مع GitHub Pages (مثل /basmah-school)
+  const _basePath = (() => {
+    const p = location.pathname;
+    const m = p.match(/^(\/[^/]+)/);
+    return (m && m[1] !== '/') ? m[1] : '';
+  })();
+
   const SUPABASE_URL = 'https://ojhuefajgkiirwyfzdvt.supabase.co';
   const SUPABASE_ANON_KEY = 'sb_publishable_U7by4WQ0Y2OGphQ-huxYgA_yP5drm8D';
 
@@ -364,7 +371,7 @@
 
       if (linkRole === 'admin') {
         const adminToken = window._basmahAdminToken || DEFAULT_ADMIN_TOKEN;
-        return { url: `${location.origin}/admin#access=${encodeURIComponent(adminToken)}` };
+        return { url: `${location.origin}${_basePath}/admin#access=${encodeURIComponent(adminToken)}` };
       }
 
       if (schoolId) {
@@ -374,7 +381,7 @@
         const minNum = rows?.[0]?.ministerial_number;
         if (minNum) {
           return {
-            url: `${location.origin}/school/${encodeURIComponent(minNum)}`,
+            url: `${location.origin}${_basePath}/school/${encodeURIComponent(minNum)}`,
             ministerialNumber: minNum,
             accessCode: 'لا يلزم رمز — الدخول بالرابط مباشرة'
           };

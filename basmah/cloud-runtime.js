@@ -4,8 +4,8 @@
  const $=s=>document.querySelector(s),access=$('#cloudAccess'),status=$('#cloudStatus');
  let role='',schoolId='',cloudReady=false,dirty=false,revisionMap={},lastStamp='',remoteSchoolId='',persistenceBound=false,dashboardTimer=0;
  const legacySnapshot=(()=>{try{return JSON.parse(localStorage.getItem('basmah-public-school-plans-v1')||'null')}catch{return null}})();
- const routeMinisterial=(()=>{const match=location.pathname.match(/^\/school\/([^/]+)\/?$/);if(!match)return'';try{return decodeURIComponent(match[1]).replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))}catch{return''}})();
- const adminEntry=location.pathname.replace(/\/+$/,'')==='/admin';
+ const routeMinisterial=(()=>{const match=location.pathname.match(/\/school\/([^/?#]+)\/?$/);if(!match)return'';try{return decodeURIComponent(match[1]).replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))}catch{return''}})();
+ const adminEntry=location.pathname.replace(/\/+$/,'').endsWith('/admin');
  const levelTitles={excellence:'التميز',progress:'التقدم',launch:'الانطلاق',preparation:'التهيئة'},levelColors={excellence:'#38b85f',progress:'#3268c5',launch:'#ff974c',preparation:'#ed1933'};
  function say(text){if(status)status.textContent=text}
  function setSaveState(text){const el=$('#saveState');if(el)el.textContent=text}
