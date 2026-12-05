@@ -1,0 +1,51 @@
+.di-crumbs{display:flex;flex-wrap:wrap;gap:.5rem;margin-block:1rem}
+.di-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));margin-block:1rem 2rem}
+.di-grid>.p2-section-card{display:grid;justify-items:center;align-content:center;min-height:10.5rem;row-gap:.65rem}
+.di-grid .school-section-icon,.p2-section-card[data-di-action=index] .school-section-icon{background:var(--card-tint,#edf6f0);color:var(--card-color,#176b58)}
+.di-grid .p2-section-card:focus-visible{outline:2px solid var(--card-color,#176b58);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.di-grid .p2-section-card{transition:none}}
+@media print{.di-crumbs,.di-grid{display:none!important}}
+.di-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.65rem}
+.di-form{margin-block:1rem;display:grid;gap:.75rem}
+.di-form>button{justify-self:start}
+.di-form fieldset{min-width:0;border:1px solid #cadbd3;border-radius:.55rem;padding:.65rem}
+.di-actions{margin-block:.75rem;display:flex;flex-wrap:wrap;gap:.45rem}
+.di-table{margin-block:1rem}
+.di-table table{min-width:36rem}
+.di-table th,.di-table td{padding:.55rem;white-space:normal;overflow-wrap:anywhere;vertical-align:middle}
+.di-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.6rem;margin-block:1rem}
+.di-metrics div{background:#edf6f0;border:1px solid #cadbd3;border-radius:.6rem;padding:.65rem;text-align:center}
+.di-metrics dd{margin:0;font-size:1.4rem;font-weight:700}
+.di-workspace [data-di-status]{margin-block:.75rem;min-height:1.6em}
+.di-public{max-width:64rem;margin:2rem auto;padding:1rem;direction:rtl;color:#203d35}
+.di-chart{list-style:none;padding:0;display:grid;gap:.5rem}
+.di-chart li{display:grid;grid-template-columns:minmax(7rem,1fr) minmax(8rem,2fr) 3rem;gap:.65rem;align-items:center}
+.di-chart progress{width:100%;accent-color:#176b58}
+.di-print-sheet{display:none}
+@media print{
+ @page di-public{size:A4 landscape;margin:12mm}
+ body:has(>.di-print-sheet)>:not(.di-print-sheet){display:none!important}
+ .di-print-sheet{page:di-public;display:block!important;background:white;color:#111;direction:rtl}
+ .di-print-sheet table{min-width:0!important;width:100%;border-collapse:collapse}
+ .di-print-sheet thead{display:table-header-group}
+ .di-print-sheet tr{break-inside:avoid}
+ .di-print-sheet th,.di-print-sheet td{border:1px solid #aaa;padding:.3rem;white-space:normal;overflow-wrap:anywhere}
+}
+
+.di-plan-roster summary {
+  cursor: pointer;
+  font-weight: 600;
+  overflow-wrap: normal;
+}
+.di-plan-roster label {
+  display: block;
+  margin-block-start: .6rem;
+}
+[data-plan-period] textarea[data-fixed-height] {
+  min-height: 0;
+  overflow-y: auto;
+  resize: vertical;
+}
+[data-plan-period] th[data-column-kind="week"] {
+  white-space: nowrap;
+}

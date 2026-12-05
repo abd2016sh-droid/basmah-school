@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>بصمة — المدرسة المتكاملة</title>
+  <meta name="description" content="منصة مدرسية متكاملة لإدخال البيانات وخطط التحسين ورفع الشواهد."/>
+  <link rel="icon" href="/basmah/brand-school-tech.svg"/>
+  <link rel="stylesheet" href="/basmah/fonts.css"/>
+  <link rel="stylesheet" href="/basmah/style.css"/>
+  <link rel="stylesheet" href="/basmah/p2.css"/>
+  <link rel="stylesheet" href="/basmah/di/di.css"/>
+</head>
+<body class="basmah-root cloud-pending">
+
+  <!-- شاشة التحقق من الهوية -->
+  <div id="cloudAccess" class="cloud-access" aria-labelledby="cloudAccessTitle">
+    <section class="cloud-access-card">
+      <img src="/basmah/brand-school-tech.svg" width="74" height="74" alt="رمز بصمة"/>
+      <h1 id="cloudAccessTitle">بصمة — المدرسة المتكاملة</h1>
+      <p id="cloudStatus">جارٍ التحقق من رابط المدرسة…</p>
+      <label id="cloudTokenLabel" hidden>رمز الوصول
+        <input id="cloudTokenInput" type="password" autocomplete="off" dir="ltr"/>
+      </label>
+      <button id="cloudTokenSubmit" class="primary" type="button" hidden>متابعة آمنة</button>
+    </section>
+  </div>
+
+  <!-- الترويسة -->
+  <header class="public-header">
+    <div class="brand-lockup">
+      <a class="logo" href="./">
+        <img class="brand-mark" src="/basmah/brand-school-tech.svg" width="64" height="64" alt="شعار بصمة: مدرسة متصلة بمسارات تقنية"/>
+        <div>بصمة<small>صفحة المدرسة المتكاملة</small></div>
+      </a>
+      <div class="professional-identity" aria-label="فكرة وتصميم أخصائي الإشراف، الأستاذ عبدالله ناصر الشمراني">
+        <span class="identity-rule" aria-hidden="true"></span>
+        <span class="identity-role">فكرة وتصميم أخصائي الإشراف</span>
+        <strong class="identity-name">الأستاذ عبدالله ناصر الشمراني</strong>
+      </div>
+    </div>
+    <div class="header-caption">من التشخيص إلى خطة قابلة للتنفيذ</div>
+  </header>
+
+  <!-- شريط المدرسة -->
+  <section class="school-toolbar">
+    <button id="allTemplates" type="button" class="school-templates-button">
+      <span aria-hidden="true">▦</span> جميع القوالب
+    </button>
+    <label>المدرسة الحالية<select id="currentSchool"></select></label>
+    <button id="addSchool">＋ إضافة مدرسة</button>
+    <button id="schoolData">بيانات المدرسة</button>
+    <button id="exportSchool" class="primary">تنزيل ملف المدرسة</button>
+    <label class="import-button">استيراد ملف سابق
+      <input type="file" id="importSchool" accept=".json" hidden/>
+    </label>
+    <label>التنقل بين الأقسام<select id="publicSectionSwitch"></select></label>
+  </section>
+
+  <div class="storage-note">
+    <span id="saveState">جارٍ الاتصال بالتخزين المشترك</span>
+    <p>تُحفظ البيانات والشواهد للمدرسة الحالية في تخزين سحابي خاص.</p>
+  </div>
+
+  <main id="app"></main>
+
+  <footer class="public-footer">
+    بصمة صفحة المدرسة المتكاملة
+    <span>طباعة A4 عموديًا افتراضيًا، وأفقيًا للجداول العريضة — توزيع منظم للبنود</span>
+  </footer>
+
+  <div id="toast" role="status" hidden></div>
+  <div id="adminDashboard" class="admin-dashboard" hidden aria-live="polite"></div>
+
+  <!--
+    تحميل ملفات JS بنفس الترتيب الذي كان يستخدمه Next.js
+    مع إضافة basmah-cloud-supabase.js قبل cloud-runtime.js
+  -->
+  <script>
+    // تهيئة المتغيرات العالمية التي يتوقعها التطبيق
+    window.basmahSchoolCalendar = {
+      isSchoolWeek: (w) => Number.isInteger(w) && w >= 1 && w <= 20,
+      maxSchoolWeek: 20,
+      schoolWeeks: Object.freeze(Array.from({length: 20}, (_, i) => i + 1))
+    };
+  </script>
+
+  <script src="/basmah/p2-digits.js" async="false"></script>
+  <script src="/basmah/p2-auto-textarea.js" async="false"></script>
+  <script src="/basmah/app.js" async="false"></script>
+  <script src="/basmah/p2-model.js" async="false"></script>
+  <script src="/basmah/p2-performance-local.js" async="false"></script>
+  <script src="/basmah/p2-charts.js" async="false"></script>
+  <script src="/basmah/p2-analysis.js" async="false"></script>
+  <script src="/basmah/p2-files.js" async="false"></script>
+  <script src="/basmah/p2-domains.js" async="false"></script>
+  <script src="/basmah/p2-executors.js" async="false"></script>
+  <script src="/basmah/p2-professional.js" async="false"></script>
+  <script src="/basmah/p2-followup.js" async="false"></script>
+  <script src="/basmah/p2-print-identity.js" async="false"></script>
+  <script src="/basmah/p2-print.js" async="false"></script>
+  <script src="/basmah/p2-plan-proposals.js" async="false"></script>
+  <script src="/basmah/p2-plan-operations.js" async="false"></script>
+  <script src="/basmah/p2-table-layout.js" async="false"></script>
+  <script src="/basmah/p2-tabular-import.js" async="false"></script>
+  <script src="/basmah/di/navigation.js" async="false"></script>
+  <script src="/basmah/p2-ui.js" async="false"></script>
+  <script src="/basmah/p2-import.js" async="false"></script>
+  <script src="/basmah/p2-report-workspace.js" async="false"></script>
+  <script src="/basmah/p2-list-fields.js" async="false"></script>
+  <script src="/basmah/plan-transfer-bridge.js" async="false"></script>
+  <script src="/basmah/p2-external-report.js" async="false"></script>
+  <script src="/basmah/p2-smart-import.js" async="false"></script>
+
+  <!-- طبقة Supabase: تُحمَّل قبل cloud-runtime.js لتسجيل supabaseApi -->
+  <script src="/basmah/basmah-cloud-supabase.js" async="false"></script>
+
+  <!-- cloud-runtime.js: تم تعديل دالة api() داخله لاستخدام window._supabaseApi مباشرة -->
+  <script src="/basmah/cloud-runtime.js" async="false"></script>
+
+  <script src="/basmah/p2-reset.js" async="false"></script>
+
+</body>
+</html>
