@@ -76,6 +76,17 @@
     تحميل ملفات JS بنفس الترتيب الذي كان يستخدمه Next.js
     مع إضافة basmah-cloud-supabase.js قبل cloud-runtime.js
   -->
+  <!-- استعادة مسار SPA من معامل GitHub Pages 404 -->
+  <script>
+    (function() {
+      var redirect = sessionStorage.redirect;
+      delete sessionStorage.redirect;
+      if (redirect && redirect !== location.href) {
+        history.replaceState(null, null, redirect);
+      }
+    })();
+  </script>
+
   <script>
     // تهيئة المتغيرات العالمية التي يتوقعها التطبيق
     window.basmahSchoolCalendar = {
