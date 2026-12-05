@@ -258,7 +258,7 @@ box.querySelector('#adminLogout').onclick=logout;box.querySelector('#adminCreate
   const linkToken=new URLSearchParams(location.hash.slice(1)).get('access');
   try{await enterSession(await api('session'));return}catch{}
   if(linkToken){await submitToken(linkToken);return}
-  showCodePrompt(adminEntry?'أدخل رمز وصول مدير النظام.':routeMinisterial?'أدخل رمز دخول المدرسة المرتبطة بهذا الرقم الوزاري.':'افتح رابط مدرستك أو أدخل رمز الوصول.');
+  showCodePrompt(adminEntry?'أدخل رمز وصول مدير النظام.':routeMinisterial?'أدخل الرقم الوزاري للمدرسة رمزَ وصولٍ لها.':'افتح رابط مدرستك أو أدخل رمز الوصول.');
  }
  async function uploadExternalReport(value){if(typeof value!=='string')throw Error('رفع ملفات الشواهد متوقف؛ أضف رابطًا إلكترونيًا بدلًا منه.');let url;try{url=new URL(value);if(!['https:','http:'].includes(url.protocol)||url.username||url.password)throw Error()}catch{throw Error('أدخل رابطًا إلكترونيًا صالحًا.')}const state=p2State();state.evidenceLinks||={};state.evidenceLinks['external-evaluation-report']||=[];const existing=state.evidenceLinks['external-evaluation-report'].find(item=>item.url===url.href);if(existing)return existing;const record={id:crypto.randomUUID(),title:'تقرير التقويم الخارجي',url:url.href,createdAt:new Date().toISOString()};state.evidenceLinks['external-evaluation-report'].push(record);persist();return record}
 window.basmahCloud={api,refresh:refreshCurrentSchool,loadDashboard,uploadExternalReport,role:()=>role,openSchool,currentSchoolId:()=>school?.id,isDirty:()=>dirty,saveState:()=>({dirty,busy:!!activeSave,error:saveError,lastStamp}),saveNow};

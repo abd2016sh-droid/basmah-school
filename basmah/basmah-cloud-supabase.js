@@ -244,6 +244,9 @@
       const { token, ministerialNumber, expectedRole } = body || {};
 
       if (expectedRole === 'school' && ministerialNumber) {
+        // التحقق من أن المستخدم أدخل الرقم الوزاري كرمز وصول
+        if (!token || token !== ministerialNumber)
+          throw Object.assign(new Error('رمز الوصول غير صحيح. أدخل الرقم الوزاري للمدرسة.'), { status: 401 });
         // تحقق من وجود المدرسة في قاعدة البيانات
         const rows = await sbFetch(
           `schools?ministerial_number=eq.${encodeURIComponent(ministerialNumber)}&select=id&limit=1`
