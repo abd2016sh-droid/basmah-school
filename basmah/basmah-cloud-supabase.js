@@ -28,7 +28,7 @@
 
   // توكن المشرف — يمكن تغييره دون إعادة نشر الكود
   // بوضعه في window._basmahAdminToken قبل تحميل هذا الملف
-  const DEFAULT_ADMIN_TOKEN = 'basmah-admin-2025';
+  const DEFAULT_ADMIN_TOKEN = 'admin2026';
 
   // ============================================================
   // دالة مساعدة: طلب Supabase REST API
