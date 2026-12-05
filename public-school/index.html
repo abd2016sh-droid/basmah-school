@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الصفحة العامة للمدرسة · بصمة</title>
+<link rel="icon" href="../basmah/brand-school-tech.svg">
+<link rel="stylesheet" href="../basmah/fonts.css">
+<style>
+body{margin:0;background:#f4f8f6;color:#173e33;font-family:Tajawal,system-ui,sans-serif}
+main{max-width:32rem;margin:clamp(2rem,10vh,7rem) auto;padding:0 1rem}
+.card{background:#fff;border:1px solid #d9e6df;border-radius:1rem;padding:clamp(1.25rem,5vw,2rem)}
+img{width:48px;height:48px}h1{margin:.8rem 0}p{line-height:1.65}
+label{display:block;font-weight:700;margin-bottom:.4rem}input,button{font:inherit}
+input{width:100%;box-sizing:border-box;border:1px solid #799688;border-radius:.55rem;padding:.7rem}
+button{border:0;border-radius:.55rem;padding:.65rem 1rem;background:#17624b;color:#fff;cursor:pointer;margin-top:1rem}
+a{color:#17624b}output{display:block;margin-top:1rem;font-size:1.25rem}
+</style>
+</head>
+<body>
+<main><section class="card" aria-labelledby="title">
+<img src="../basmah/brand-school-tech.svg" alt="بصمة">
+<h1 id="title">الصفحة العامة للمدرسة</h1>
+<form id="schoolForm" hidden>
+<label for="schoolNumber">الرقم الوزاري</label>
+<input id="schoolNumber" inputmode="numeric" autocomplete="off" dir="ltr" required maxlength="20" aria-describedby="hint">
+<p id="hint">سيتذكّر هذا المتصفح الرقم للزيارة التالية.</p>
+<p id="error" role="alert" hidden>أدخل رقمًا وزاريًا من أرقام فقط.</p>
+<button type="submit">فتح صفحة المدرسة</button>
+</form>
+<section id="selected" hidden>
+<p>الرقم الوزاري المحدد</p>
+<output id="currentNumber" dir="ltr"></output>
+<button type="button" id="change">تغيير المدرسة</button>
+</section>
+<noscript><p>فعّل JavaScript لاختيار المدرسة.</p></noscript>
+<p><a href="../basmah/admin">دخول الإدارة</a></p>
+</section></main>
+<script>
+(() => {
+  const key = 'basmah-public-selected-school-number';
+  const get = id => document.getElementById(id);
+  const form = get('schoolForm'), input = get('schoolNumber'), selected = get('selected');
+  const normalize = value => {
+    const digits = String(value ?? '').trim().replace(/[٠-٩۰-۹]/g, digit =>
+      String('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹'.indexOf(digit) % 10));
+    return /^[0-9]{1,20}$/.test(digits) ? digits : '';
+  };
+  function openSchool(number) {
+    try { localStorage.setItem(key, number); } catch {}
+    const url = new URL(location.href);
+    url.searchParams.set('school', number);
+    history.replaceState(null, '', url);
+    get('currentNumber').textContent = number;
+    form.hidden = true;
+    selected.hidden = false;
+  }
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const number = normalize(input.value);
+    get('error').hidden = Boolean(number);
+    if (number) openSchool(number);
+  });
+  get('change').addEventListener('click', () => {
+    try { localStorage.removeItem(key); } catch {}
+    const url = new URL(location.href);
+    url.searchParams.delete('school');
+    history.replaceState(null, '', url);
+    selected.hidden = true;
+    form.hidden = false;
+    input.value = '';
+    input.focus();
+  });
+  let remembered;
+  try { remembered = localStorage.getItem(key); } catch {}
+  const query = new URL(location.href).searchParams;
+  const number = normalize(query.has('school') ? query.get('school') : remembered);
+  if (number) openSchool(number);
+  else form.hidden = false;
+})();
+</script>
+</body>
+</html>
